@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="form-card">
+        <div class="form-header">
+          <h1>Tạo tài khoản</h1>
+          <p>Điền đầy đủ thông tin để đăng ký</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <!-- Tên -->
+          <div class="field-group" id="group-name">
+            <label for="name">Họ và tên</label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Nguyễn Văn A"
+                autocomplete="name"
+              />
+              <span class="field-icon" aria-hidden="true"></span>
+            </div>
+            <p class="field-msg"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="field-group" id="group-email">
+            <label for="email">Email</label>
+            <div class="input-wrap">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@email.com"
+                autocomplete="email"
+              />
+              <span class="field-icon" aria-hidden="true"></span>
+            </div>
+            <p class="field-msg"></p>
+          </div>
+
+          <!-- Password -->
+          <div class="field-group" id="group-password">
+            <label for="password">Mật khẩu</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Ít nhất 8 ký tự"
+                autocomplete="new-password"
+              />
+              <span class="field-icon" aria-hidden="true"></span>
+            </div>
+            <!-- Strength bar -->
+            <div class="strength-bar-wrap">
+              <div class="strength-bar">
+                <div id="strengthFill" class="strength-fill"></div>
+              </div>
+              <span id="strengthLabel" class="strength-label"></span>
+            </div>
+            <p class="field-msg"></p>
+          </div>
+
+          <!-- Confirm password -->
+          <div class="field-group" id="group-confirm">
+            <label for="confirm">Xác nhận mật khẩu</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="confirm"
+                name="confirm"
+                placeholder="Nhập lại mật khẩu"
+                autocomplete="new-password"
+              />
+              <span class="field-icon" aria-hidden="true"></span>
+            </div>
+            <p class="field-msg"></p>
+          </div>
+
+          <!-- Phone -->
+          <div class="field-group" id="group-phone">
+            <label for="phone">Số điện thoại</label>
+            <div class="input-wrap">
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="0901-234-567"
+                autocomplete="tel"
+                maxlength="12"
+              />
+              <span class="field-icon" aria-hidden="true"></span>
+            </div>
+            <p class="field-msg"></p>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit" disabled>
+            Đăng ký tài khoản
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-box">
+        <div class="modal-icon">🎉</div>
+        <h2>Đăng ký thành công!</h2>
+        <div id="modalInfo" class="modal-info"></div>
+        <button id="modalOk" class="btn-submit">Tuyệt vời!</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
