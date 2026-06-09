@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Catalog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a class="nav-brand" href="#">⚡ TechShop</a>
+      <div class="nav-right">
+        <button id="darkToggle" class="icon-btn" aria-label="Toggle dark mode">
+          🌙
+        </button>
+        <div class="cart-wrap">
+          <button id="cartBtn" class="icon-btn" aria-label="Cart">🛒</button>
+          <span id="cartBadge" class="cart-badge hidden">0</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SEARCH -->
+    <section class="hero">
+      <h1>Find your next <span class="highlight">device</span></h1>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search products..."
+        autocomplete="off"
+      />
+    </section>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <div id="categoryFilters" class="category-filters"></div>
+      <select id="sortSelect" class="sort-select">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Giá tăng dần</option>
+        <option value="price-desc">Giá giảm dần</option>
+        <option value="name-az">Tên A→Z</option>
+        <option value="rating-desc">Đánh giá cao nhất</option>
+      </select>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <main id="productGrid" class="product-grid"></main>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-box">
+        <button id="modalClose" class="modal-close" aria-label="Close">
+          ✕
+        </button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
