@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keyboard Navigation App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="site-title">⌨️ KeyNav</h1>
+      <div class="header-hint">
+        <kbd>Ctrl</kbd>+<kbd>K</kbd> Command palette &nbsp;|&nbsp; <kbd>←</kbd
+        ><kbd>→</kbd> Gallery &nbsp;|&nbsp; <kbd>Space</kbd> Slideshow
+        &nbsp;|&nbsp; <kbd>Esc</kbd> Close
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ── GALLERY ── -->
+      <section class="section" aria-label="Image Gallery">
+        <h2 class="section-title">Photo Gallery</h2>
+        <p class="section-sub">
+          Use <kbd>←</kbd> <kbd>→</kbd> arrows, press <kbd>1</kbd>–<kbd>9</kbd>
+          to jump, <kbd>Space</kbd> to play/pause
+        </p>
+
+        <div
+          class="gallery-stage"
+          id="galleryStage"
+          tabindex="0"
+          aria-label="Gallery"
+          role="img"
+        >
+          <div class="gallery-img-wrap">
+            <img id="galleryImg" src="" alt="" />
+            <div class="gallery-overlay">
+              <p id="galleryCaption" class="gallery-caption"></p>
+            </div>
+          </div>
+          <button
+            class="gallery-nav prev"
+            id="prevBtn"
+            aria-label="Previous image"
+          >
+            ‹
+          </button>
+          <button class="gallery-nav next" id="nextBtn" aria-label="Next image">
+            ›
+          </button>
+          <div class="slideshow-badge" id="slideshowBadge">▶ Playing</div>
+        </div>
+
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+        <div class="gallery-counter" id="galleryCounter"></div>
+
+        <div class="gallery-controls">
+          <button
+            id="playPauseBtn"
+            class="ctrl-btn"
+            aria-label="Play/Pause slideshow"
+          >
+            ▶ Play
+          </button>
+        </div>
+      </section>
+
+      <!-- ── FOCUS DEMO ── -->
+      <section class="section" aria-label="Focus Management Demo">
+        <h2 class="section-title">Focus Management</h2>
+        <p class="section-sub">
+          Tab through elements below — all have visible focus rings and ARIA
+          labels
+        </p>
+        <div class="focus-demo">
+          <button class="demo-btn" aria-label="Action Alpha">Alpha</button>
+          <button class="demo-btn" aria-label="Action Beta">Beta</button>
+          <input
+            type="text"
+            class="demo-input"
+            placeholder="Type here..."
+            aria-label="Demo text input"
+          />
+          <button class="demo-btn" aria-label="Action Gamma">Gamma</button>
+          <a href="#" class="demo-link" aria-label="Demo link">Link →</a>
+          <button class="demo-btn" aria-label="Action Delta">Delta</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── COMMAND PALETTE (Ctrl+K) ── -->
+    <div
+      id="cmdPalette"
+      class="cmd-palette hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+    >
+      <div class="cmd-backdrop"></div>
+      <div class="cmd-box">
+        <div class="cmd-search-wrap">
+          <span class="cmd-icon">⌘</span>
+          <input
+            id="cmdInput"
+            type="text"
+            placeholder="Type a command..."
+            autocomplete="off"
+            aria-label="Command search"
+          />
+          <kbd class="cmd-esc">Esc</kbd>
+        </div>
+        <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+        <div class="cmd-footer">
+          <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+          <span><kbd>Enter</kbd> select</span>
+          <span><kbd>Esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LIGHTBOX ── -->
+    <div
+      id="lightbox"
+      class="lightbox hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image lightbox"
+    >
+      <div class="lb-backdrop"></div>
+      <div class="lb-content">
+        <button class="lb-close" id="lbClose" aria-label="Close lightbox">
+          ✕
+        </button>
+        <img id="lbImg" src="" alt="" />
+        <p id="lbCaption" class="lb-caption"></p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
