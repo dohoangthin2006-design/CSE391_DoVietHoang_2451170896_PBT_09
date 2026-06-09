@@ -1,0 +1,320 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f13;
+  --card: #1a1a22;
+  --card2: #22222e;
+  --border: #2e2e3e;
+  --accent: #7c6af7;
+  --accent2: #e070b0;
+  --text: #f0eeff;
+  --muted: #888;
+  --done: #444;
+  --radius: 16px;
+  --shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-image: radial-gradient(
+    ellipse 60% 50% at 50% -20%,
+    rgba(124, 106, 247, 0.18),
+    transparent
+  );
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.app-title {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.app-sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ─── ADD FORM ─── */
+.add-form {
+  display: flex;
+  padding: 16px;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.add-form input {
+  flex: 1;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.add-form input::placeholder {
+  color: var(--muted);
+}
+.add-form input:focus {
+  border-color: var(--accent);
+}
+
+.btn-add {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none;
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.15s,
+    opacity 0.15s;
+  flex-shrink: 0;
+}
+.btn-add:hover {
+  transform: scale(1.08);
+  opacity: 0.9;
+}
+.btn-add:active {
+  transform: scale(0.95);
+}
+
+/* ─── FILTER BAR ─── */
+.filter-bar {
+  display: flex;
+  gap: 4px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 0;
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+.filter-btn.active {
+  background: var(--card2);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ─── TODO LIST ─── */
+#todoList {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  animation: slideIn 0.2s ease;
+  position: relative;
+}
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Checkbox */
+.todo-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.todo-check:hover {
+  border-color: var(--accent);
+}
+.todo-item.completed .todo-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.todo-check::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.todo-item.completed .todo-check::after {
+  opacity: 1;
+}
+
+/* Text */
+.todo-text {
+  flex: 1;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color 0.2s,
+    text-decoration 0.2s;
+  word-break: break-word;
+}
+.todo-item.completed .todo-text {
+  color: var(--done);
+  text-decoration: line-through;
+  text-decoration-color: var(--muted);
+}
+
+/* Edit input */
+.todo-edit-input {
+  flex: 1;
+  background: var(--card2);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* Delete button */
+.todo-del {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.15s;
+}
+.todo-item:hover .todo-del {
+  opacity: 1;
+}
+.todo-del:hover {
+  background: rgba(224, 112, 176, 0.15);
+  color: var(--accent2);
+}
+
+/* ─── FOOTER ─── */
+.list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+}
+#itemCount {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.btn-clear {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.btn-clear:hover {
+  background: rgba(224, 112, 176, 0.12);
+  color: var(--accent2);
+}
+
+.hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-top: 16px;
+  opacity: 0.6;
+}
+
+/* Hidden class */
+.hidden {
+  display: none !important;
+}
+
+/* Empty state */
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

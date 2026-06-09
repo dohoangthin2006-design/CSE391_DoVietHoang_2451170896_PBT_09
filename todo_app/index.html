@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1 class="app-title">todos</h1>
+        <p class="app-sub">stay focused. get it done.</p>
+      </header>
+
+      <div class="card">
+        <form id="todoForm" class="add-form">
+          <input
+            id="todoInput"
+            type="text"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-add" aria-label="Add todo">+</button>
+        </form>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <ul id="todoList"></ul>
+
+        <footer class="list-footer">
+          <span id="itemCount">0 items left</span>
+          <button id="clearCompleted" class="btn-clear">Clear completed</button>
+        </footer>
+      </div>
+
+      <p class="hint">Double-click to edit · Click to toggle</p>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
